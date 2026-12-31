@@ -1,0 +1,17 @@
+# Avunu's choices for the rules Avunu/nix-hardening checks. Plain data: read it with
+# `nix-hardening.lib.fromProfile`. A rule starts at `report` and moves to `enforce` once
+# every system it covers passes, because a failing assertion also blocks security updates.
+
+# SSH ciphers (DISA ANIX-00-000150, high). DISA allows only AES-CTR, for FIPS mode.
+[rules.V-268089]
+level = "report"
+
+[rules.V-268089.deviation]
+ciphers = [
+  "chacha20-poly1305@openssh.com",
+  "aes256-gcm@openssh.com",
+  "aes128-gcm@openssh.com",
+]
+reason = "No FIPS mode: these ciphers are already strong, and none is CBC"
+decided-by = "Gideon"
+review-by = "2027-12-29"
