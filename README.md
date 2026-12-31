@@ -9,12 +9,17 @@ The rules and the checks are in nix-hardening. Each layer of the stack ships the
 off; a site, or a layer's own tests, turns them on with this file.
 
 ```nix
+# On a node of nixos-cluster-orchestration, which already imports the module: use its pin.
+inputs.nix-hardening.follows = "cluster/nix-hardening";
+# Anywhere else, add `inputs.nix-hardening.url` and import
+# nix-hardening.nixosModules.default from it, once.
+
 inputs.hardening-profile = {
   url = "github:Avunu/hardening-standards-profile";
   flake = false;
 };
 
-# in a NixOS module list that already holds nix-hardening.nixosModules.default
+# then, in the NixOS module list, with the module already imported
 (nix-hardening.lib.fromProfile "${hardening-profile}/profile.toml")
 ```
 
